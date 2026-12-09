@@ -4,8 +4,145 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fintech - Despesa</title>
-
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body></body>
+  <body class="bg-[#E0E0E0]">
+    <div class="flex h-screen overflow-hidden">
+      <!-- Overlay escuro para fechar o menu no mobile -->
+      <div
+        id="overlay"
+        class="fixed inset-0 z-20 hidden bg-black/50 lg:hidden"
+      ></div>
+
+      <!-- Menu Lateral (Sidebar) -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-30 w-64 -translate-x-full bg-white shadow transition-transform duration-300 ease-in-out lg:static lg:translate-x-0"
+      >
+        <div class="flex p-4 items-center justify-between bg-white shadow-sm">
+          <img
+            class="h-10"
+            src="./images/logo-fintech.png"
+            alt="logotipo da Fintech"
+            loading="lazy"
+          />
+          <button id="close-menu" class="text-gray-500 lg:hidden">✕</button>
+        </div>
+        <nav class="p-4">
+          <ul class="space-y-2">
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-gray-600 hover:bg-gray-300"
+                ><div class="flex items-center">
+                  <img
+                    class="h-5"
+                    src="./images/icone-dashboard.png"
+                    alt="Icone Dashboard"
+                    loading="lazy"
+                  /><span class="pl-2">Dashboard</span>
+                </div></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-gray-600 hover:bg-gray-300"
+                ><div class="flex items-center">
+                  <img
+                    class="h-5"
+                    src="./images/icone-receita.png"
+                    alt="Icone Dashboard"
+                    loading="lazy"
+                  /><span class="pl-2">Receitas</span>
+                </div></a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg bg-gray-300 px-4 py-2 font-medium text-gray-900"
+                ><div class="flex items-center">
+                  <img
+                    class="h-5"
+                    src="./images/icone-despesa.png"
+                    alt="Icone Dashboard"
+                    loading="lazy"
+                  /><span class="pl-2">Despesas</span>
+                </div></a
+              >
+            </li>
+
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-gray-600 hover:bg-gray-300"
+                ><div class="flex items-center">
+                  <img
+                    class="h-5"
+                    src="./images/icone-investimento.png"
+                    alt="Icone Dashboard"
+                    loading="lazy"
+                  /><span class="pl-2">Investimentos</span>
+                </div></a
+              >
+            </li>
+
+            <li>
+              <a
+                href="#"
+                class="block rounded-lg px-4 py-2 text-gray-600 hover:bg-gray-300"
+                ><div class="flex items-center">
+                  <img
+                    class="h-5"
+                    src="./images/icone-sair-conta.png"
+                    alt="Icone Dashboard"
+                    loading="lazy"
+                  /><span class="pl-2">Sair da conta</span>
+                </div></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Conteúdo Principal -->
+      <div class="flex flex-1 flex-col overflow-y-auto">
+        <header
+          class="flex items-center justify-between bg-white p-4 shadow-sm"
+        >
+          <button
+            id="menu-btn"
+            class="rounded p-2 text-xl font-bold text-gray-700 hover:bg-gray-100 lg:hidden"
+            aria-label="Abrir menu"
+          >
+            ☰
+          </button>
+          <img
+            class="h-10 lg:hidden"
+            src="./images/logo-fintech.png"
+            alt="logotipo da Fintech"
+            loading="lazy"
+          />
+          <div class="hidden lg:flex">
+            <span class="text-sm">Fintech > </span>
+            <span class="text-sm font-bold">Despesa</span>
+          </div>
+
+          <!-- Avatar com altura definida (h-10) para ficar redondo -->
+          <div class="h-10 w-10 rounded-full bg-gray-300">
+            <span class="flex p-1.5 text-lg font-bold">AA</span>
+          </div>
+        </header>
+
+        <!-- Área de conteúdo da página -->
+        <main class="flex-1 p-6">
+          <h1 class="mb-4 text-2xl font-bold text-gray-900">Despesas</h1>
+          <!-- Seus cards, formulários ou tabelas entrarão aqui -->
+        </main>
+      </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+  </body>
 </html>
