@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body class="bg-[#E0E0E0]">
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-dvh overflow-hidden">
       <!-- Overlay escuro para fechar o menu no mobile -->
       <div
         id="overlay"
@@ -136,9 +136,628 @@
         </header>
 
         <!-- Área de conteúdo da página -->
-        <main class="flex-1 p-6">
-          <h1 class="mb-4 text-2xl font-bold text-gray-900">Despesas</h1>
-          <!-- Seus cards, formulários ou tabelas entrarão aqui -->
+        <main class="flex-1 p-6 bg-neutral-50/40 text-neutral-900">
+          <div class="mx-auto max-w-7xl space-y-6">
+            <!-- Cabeçalho -->
+            <section
+              class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <h1 class="text-2xl font-bold tracking-tight text-neutral-950">
+                  Despesas
+                </h1>
+                <p class="mt-1 text-sm text-neutral-500">
+                  Acompanhe e organize suas despesas de setembro.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <!-- Seletor mensal (troque por botão/dropdown se quiser o visual exato do print) -->
+                <label
+                  class="relative inline-flex h-10 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-800 shadow-2xs"
+                >
+                  <span class="sr-only">Selecionar mês</span>
+                  <input
+                    type="month"
+                    value="2026-09"
+                    class="bg-transparent text-sm font-medium text-neutral-800 focus:outline-none cursor-pointer"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 cursor-pointer"
+                >
+                  <span>+</span>
+                  <span>Nova despesa</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Cards de resumo -->
+            <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div
+                class="rounded-xl border border-neutral-200/80 bg-white p-5 shadow-2xs"
+              >
+                <div
+                  class="flex items-center justify-between text-sm text-neutral-500"
+                >
+                  <span>Despesas do mês</span>
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <p class="mt-3 text-2xl font-bold text-red-600">R$ 4.170,00</p>
+                <p class="mt-2 text-xs text-neutral-400">
+                  38,9% da receita do mês
+                </p>
+              </div>
+
+              <div
+                class="rounded-xl border border-neutral-200/80 bg-white p-5 shadow-2xs"
+              >
+                <div
+                  class="flex items-center justify-between text-sm text-neutral-500"
+                >
+                  <span>Despesas registradas</span>
+                  <span aria-hidden="true">☰</span>
+                </div>
+                <p class="mt-3 text-2xl font-bold text-neutral-950">5</p>
+                <p class="mt-2 text-xs text-neutral-400">
+                  Lançamentos em setembro de 2026
+                </p>
+              </div>
+
+              <div
+                class="rounded-xl border border-neutral-200/80 bg-white p-5 shadow-2xs"
+              >
+                <div
+                  class="flex items-center justify-between text-sm text-neutral-500"
+                >
+                  <span>Maior categoria • Moradia</span>
+                  <span aria-hidden="true">⌂</span>
+                </div>
+                <p class="mt-3 text-2xl font-bold text-red-600">R$ 2.400,00</p>
+                <p class="mt-2 text-xs text-neutral-400">
+                  57,55% das despesas do mês
+                </p>
+              </div>
+            </section>
+
+            <section
+              class="rounded-2xl border border-neutral-200/80 bg-white shadow-xs"
+            >
+              <div class="p-5 md:p-6">
+                <div
+                  class="flex flex-col gap-1 md:flex-row md:items-center md:justify-between"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <h2
+                      class="text-lg font-bold tracking-tight text-neutral-950 md:text-xl"
+                    >
+                      Todas as despesas
+                    </h2>
+                    <span
+                      class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600"
+                    >
+                      5 registros
+                    </span>
+                  </div>
+                  <p class="text-xs text-neutral-500 md:text-sm">
+                    01 a 30 de setembro de 2026
+                  </p>
+                </div>
+
+                <!-- Barra de Busca e Selects -->
+                <div
+                  class="mt-4 flex flex-col gap-3 md:flex-row md:items-center"
+                >
+                  <!-- Input de busca -->
+                  <div class="relative flex-1">
+                    <svg
+                      class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input
+                      type="search"
+                      placeholder="Buscar por descrição"
+                      class="h-10 w-full rounded-xl border border-neutral-200 bg-white pl-10 pr-4 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <!-- Filtro Categoria -->
+                  <div class="relative md:w-52">
+                    <select
+                      class="h-10 w-full appearance-none rounded-xl border border-neutral-200 bg-white pl-3.5 pr-9 text-sm font-medium text-neutral-800 focus:border-neutral-400 focus:outline-none"
+                    >
+                      <option>Todas as categorias</option>
+                      <option>Alimentação</option>
+                      <option>Moradia</option>
+                      <option>Transporte</option>
+                      <option>Outros</option>
+                    </select>
+                    <svg
+                      class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+
+                  <!-- Filtro Pagamento -->
+                  <div class="relative md:w-52">
+                    <select
+                      class="h-10 w-full appearance-none rounded-xl border border-neutral-200 bg-white pl-3.5 pr-9 text-sm font-medium text-neutral-800 focus:border-neutral-400 focus:outline-none"
+                    >
+                      <option>Todos os pagamentos</option>
+                      <option>Cartão de débito</option>
+                      <option>Pix</option>
+                      <option>Débito automático</option>
+                      <option>Boleto</option>
+                    </select>
+                    <svg
+                      class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="px-5 md:px-6">
+                <table
+                  class="min-w-full divide-y divide-gray-300 text-left md:table"
+                >
+                  <thead
+                    class="border-b border-neutral-200/80 text-xs font-medium text-neutral-500"
+                  >
+                    <tr>
+                      <th class="py-3 font-medium">Descrição</th>
+                      <th class="hidden py-3 font-medium sm:table-cell">
+                        Categoria
+                      </th>
+                      <th class="hidden py-3 font-medium sm:table-cell">
+                        Data
+                      </th>
+                      <th class="hidden py-3 font-medium sm:table-cell">
+                        Forma de pagamento
+                      </th>
+                      <th
+                        class="hidden py-3 text-right font-medium sm:table-cell"
+                      >
+                        Valor
+                      </th>
+                      <th class="py-3 text-right font-medium">Opções</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr>
+                      <td class="text-sm font-semibold text-neutral-900">
+                        Compras da semana
+                        <dl class="font-normal lg:hidden">
+                          <dt class="sr-only sm:hidden">Categoria</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Alimentação
+                          </dd>
+                          <dt class="sr-only sm:hidden">Data</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            29/09/2026
+                          </dd>
+                          <dt class="sr-only sm:hidden">Forma de pagamento</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Cartão de débito
+                          </dd>
+                          <dt class="sr-only sm:hidden">Valor</dt>
+                          <dd
+                            class="sm:hidden text-xs text-red-600 md:py-3.5 md:text-right"
+                          >
+                            − R$ 450,00
+                          </dd>
+                        </dl>
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Alimentação
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        29/09/2026
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Cartão de débito
+                      </td>
+                      <td
+                        class="hidden self-center text-sm font-medium text-red-600 md:py-3.5 md:text-right sm:table-cell"
+                      >
+                        − R$ 450,00
+                      </td>
+                      <td class="self-center text-right md:py-3.5">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-alterar-despesa.png"
+                              alt="icone de alteração de despesa"
+                              loading="lazy"
+                            /></button
+                          ><button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-excluir-despesa.png"
+                              alt="icone de exclusão de despesa"
+                              loading="lazy"
+                            />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-sm font-semibold text-neutral-900">
+                        Aluguel • parcela
+                        <dl class="font-normal lg:hidden">
+                          <dt class="sr-only sm:hidden">Categoria</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Moradia
+                          </dd>
+                          <dt class="sr-only sm:hidden">Data</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            10/09/2026
+                          </dd>
+                          <dt class="sr-only sm:hidden">Forma de pagamento</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Pix
+                          </dd>
+                          <dt class="sr-only sm:hidden">Valor</dt>
+                          <dd
+                            class="sm:hidden text-xs text-red-600 md:py-3.5 md:text-right"
+                          >
+                            − R$ 1.500,00
+                          </dd>
+                        </dl>
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Moradia
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        10/09/2026
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Pix
+                      </td>
+                      <td
+                        class="hidden self-center text-sm font-medium text-red-600 md:py-3.5 md:text-right sm:table-cell"
+                      >
+                        − R$ 1.500,00
+                      </td>
+                      <td class="self-center text-right md:py-3.5">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-alterar-despesa.png"
+                              alt="icone de alteração de despesa"
+                              loading="lazy"
+                            /></button
+                          ><button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-excluir-despesa.png"
+                              alt="icone de exclusão de despesa"
+                              loading="lazy"
+                            />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-sm font-semibold text-neutral-900">
+                        Supermercado
+                        <dl class="font-normal lg:hidden">
+                          <dt class="sr-only sm:hidden">Categoria</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Alimentação
+                          </dd>
+                          <dt class="sr-only sm:hidden">Data</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            12/09/2026
+                          </dd>
+                          <dt class="sr-only sm:hidden">Forma de pagamento</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Cartão de débito
+                          </dd>
+                          <dt class="sr-only sm:hidden">Valor</dt>
+                          <dd
+                            class="sm:hidden text-xs text-red-600 md:py-3.5 md:text-right"
+                          >
+                            − R$ 1.000,00
+                          </dd>
+                        </dl>
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Alimentação
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        12/09/2026
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Cartão de débito
+                      </td>
+                      <td
+                        class="hidden self-center text-sm font-medium text-red-600 md:py-3.5 md:text-right sm:table-cell"
+                      >
+                        − R$ 1.000,00
+                      </td>
+                      <td class="self-center text-right md:py-3.5">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-alterar-despesa.png"
+                              alt="icone de alteração de despesa"
+                              loading="lazy"
+                            /></button
+                          ><button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-excluir-despesa.png"
+                              alt="icone de exclusão de despesa"
+                              loading="lazy"
+                            />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-sm font-semibold text-neutral-900">
+                        Gasolina
+                        <dl class="font-normal lg:hidden">
+                          <dt class="sr-only sm:hidden">Categoria</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Transporte
+                          </dd>
+                          <dt class="sr-only sm:hidden">Data</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            29/09/2026
+                          </dd>
+                          <dt class="sr-only sm:hidden">Forma de pagamento</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Cartão de débito
+                          </dd>
+                          <dt class="sr-only sm:hidden">Valor</dt>
+                          <dd
+                            class="sm:hidden text-xs text-red-600 md:py-3.5 md:text-right"
+                          >
+                            − R$ 320,00
+                          </dd>
+                        </dl>
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Transporte
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        29/09/2026
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Cartão de débito
+                      </td>
+                      <td
+                        class="hidden self-center text-sm font-medium text-red-600 md:py-3.5 md:text-right sm:table-cell"
+                      >
+                        − R$ 320,00
+                      </td>
+                      <td class="self-center text-right md:py-3.5">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-alterar-despesa.png"
+                              alt="icone de alteração de despesa"
+                              loading="lazy"
+                            /></button
+                          ><button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-excluir-despesa.png"
+                              alt="icone de exclusão de despesa"
+                              loading="lazy"
+                            />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-sm font-semibold text-neutral-900">
+                        Condomínio
+                        <dl class="font-normal lg:hidden">
+                          <dt class="sr-only sm:hidden">Categoria</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Moradia
+                          </dd>
+                          <dt class="sr-only sm:hidden">Data</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            05/09/2026
+                          </dd>
+                          <dt class="sr-only sm:hidden">Forma de pagamento</dt>
+                          <dd
+                            class="sm:hidden text-xs text-neutral-500 md:py-3.5 md:text-sm"
+                          >
+                            Boleto
+                          </dd>
+                          <dt class="sr-only sm:hidden">Valor</dt>
+                          <dd
+                            class="sm:hidden text-xs text-red-600 md:py-3.5 md:text-right"
+                          >
+                            − R$ 900,00
+                          </dd>
+                        </dl>
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Moradia
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        05/09/2026
+                      </td>
+                      <td
+                        class="hidden text-xs text-neutral-500 md:py-3.5 md:text-sm sm:table-cell"
+                      >
+                        Boleto
+                      </td>
+                      <td
+                        class="hidden self-center text-sm font-medium text-red-600 md:py-3.5 md:text-right sm:table-cell"
+                      >
+                        − R$ 900,00
+                      </td>
+                      <td class="self-center text-right md:py-3.5">
+                        <div class="inline-flex items-center gap-2">
+                          <button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-alterar-despesa.png"
+                              alt="icone de alteração de despesa"
+                              loading="lazy"
+                            /></button
+                          ><button
+                            class="rounded-lg hover:bg-gray-200 cursor-pointer"
+                          >
+                            <img
+                              src="./images/icone-excluir-despesa.png"
+                              alt="icone de exclusão de despesa"
+                              loading="lazy"
+                            />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div
+                class="flex flex-col items-center justify-between gap-4 border-t border-neutral-200/80 px-5 py-4 text-xs text-neutral-500 md:flex-row md:px-6"
+              >
+                <div>Exibindo 1–5 de 5 despesas</div>
+
+                <!-- Paginação -->
+                <div class="flex items-center gap-1.5">
+                  <button
+                    disabled
+                    aria-label="Página anterior"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 disabled:opacity-50"
+                  >
+                    <svg
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-950 text-xs font-semibold text-white"
+                  >
+                    1
+                  </button>
+                  <button
+                    disabled
+                    aria-label="Próxima página"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-neutral-400 disabled:opacity-50"
+                  >
+                    <svg
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Total -->
+                <div class="flex items-center gap-2">
+                  <span>Total do período</span>
+                  <span class="text-sm font-bold text-red-600"
+                    >R$ 4.170,00</span
+                  >
+                </div>
+              </div>
+            </section>
+          </div>
         </main>
       </div>
     </div>
