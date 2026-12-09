@@ -6,8 +6,8 @@
     <title>Fintech - Despesa</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body class="bg-[#E0E0E0]">
-    <div class="flex h-dvh overflow-hidden">
+  <body class="bg-lightgray font-inter">
+    <div class="flex h-dvh overflow-x-clip">
       <!-- Overlay escuro para fechar o menu no mobile -->
       <div
         id="overlay"
@@ -106,8 +106,8 @@
         </nav>
       </aside>
 
-      <!-- Conteúdo Principal -->
-      <div class="flex flex-1 flex-col overflow-y-auto">
+      <!-- Conteúdo Principal overflow-y-auto -->
+      <div class="flex flex-1 flex-col">
         <header
           class="flex items-center justify-between bg-white p-4 shadow-sm"
         >
@@ -151,7 +151,9 @@
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3">
+              <div
+                class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+              >
                 <!-- Seletor mensal (troque por botão/dropdown se quiser o visual exato do print) -->
                 <label
                   class="relative inline-flex h-10 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-800 shadow-2xs"
@@ -166,7 +168,7 @@
 
                 <button
                   type="button"
-                  class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 cursor-pointer"
+                  class="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 cursor-pointer sm:w-auto"
                 >
                   <span>+</span>
                   <span>Nova despesa</span>
